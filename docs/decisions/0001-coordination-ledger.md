@@ -1,6 +1,6 @@
 # 0001: Where the release queue's mechanics should live
 
-Status: Proposed
+Status: Accepted (2026-11-29)
 Date: 2026-11-23
 
 ## Problem
@@ -127,11 +127,14 @@ openwop family. Reversible. It lost for that reason.
 4. hyvemind: approval-needing slots file a decision. Exit check: a test that one request
    files one decision and a decided one unblocks the claim.
 5. Shadow week, then cut the table out of the release-manager skill. Exit check:
-   `hyvemind mine --friction` and the count of queue-file commands, before and after.
+   `hyvemind mine --friction` and the count of queue-file commands, before## Decisions
 
-## Open questions
+Answered by the owner on 2026-11-29. Each is also in the decision queue, under the id shown.
 
-- [ ] Should ordering be enforced (a claim out of order is refused) or stay advisory with
-      a loud warning? The memory notes argue for enforced; the bus's design argues against.
-- [ ] Which kinds need a human GO by default: deploy and publish only, or trains too?
-- [ ] Where does the release history live once the prose queue stops being written?
+- [x] **Ordering stays advisory, with a loud warning.** A claim made out of order is not
+      refused. It matches the standing rule that no session may freeze or lock out
+      another. (`d-20261125-a410`)
+- [x] **Only deploy and publish need a human GO by default.** Trains keep merging on a
+      green gate bound to the tree. (`d-20261125-9a59`)
+- [x] **Release history lives in the release bus event log**, with a command that prints
+      it. No queue file is written by hand or generated. (`d-20261125-344e`)
